@@ -26,10 +26,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $usuario = $usuarioNegocio->autenticar($email, $password);
 
         // Si la autenticación es correcta, establece las variables de sesión del usuario
-        // $_SESSION['usuario_id'] = $usuario->getId();
-        // $_SESSION['usuario_nombre'] = $usuario->getNombre();
-        // $_SESSION['usuario_email'] = $usuario->getEmail();
-        // $_SESSION['usuario_rol'] = $usuario->getRolId();
+        $_SESSION['usuario_id'] = $usuario->getId();
+        $_SESSION['usuario_nombre'] = $usuario->getNombre();
+        $_SESSION['usuario_email'] = $usuario->getEmail();
+        $_SESSION['usuario_rol'] = $usuario->getRolId();
 
         // Respuesta JSON indicando éxito e incluyendo el nombre del usuario
         echo json_encode(['success' => true, 'nombre' => $usuario->getNombre()]);

@@ -21,7 +21,7 @@ class EstudianteDAO {
     }
 
     public function listar() {
-        $sql = "SELECT * FROM Estudiante";
+        $sql = "SELECT * FROM `Estudiante` inner join usuario on estudiante.usuario_id = usuario.id ";
         $stmt = $this->conexion->query($sql);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
