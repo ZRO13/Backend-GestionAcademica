@@ -14,6 +14,12 @@ class NotaNegocio{
     public function listarPorEstudiante($estudiante_id){
         return $this->dao->listarPorEstudiante($estudiante_id);
     }
+    
+    public function listar() { return $this->dao->listar(); }
+
+    public function obtenerPorId($id) { return $this->dao->obtenerPorId($id); }
+
+    public function eliminar($id) { return $this->dao->eliminar($id); }
 
     public function actualizar($id,$nota,$observacion=''){
         $n = new Nota($id,null,$nota,$observacion);

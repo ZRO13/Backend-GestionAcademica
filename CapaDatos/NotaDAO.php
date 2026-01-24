@@ -28,4 +28,23 @@ class NotaDAO{
         $stmt=$this->conexion->prepare($sql);
         return $stmt->execute([$n->getNota(),$n->getObservacion(),$n->getId()]);
     }
+    
+     public function listar() {
+        $sql = "SELECT * FROM Nota";
+        $stmt = $this->conexion->query($sql);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function obtenerPorId($id) {
+        $sql = "SELECT * FROM Nota WHERE id=?";
+        $stmt = $this->conexion->prepare($sql);
+        $stmt->execute([$id]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+        public function eliminar($id) {
+        $sql = "DELETE FROM Nota WHERE id=?";
+        $stmt = $this->conexion->prepare($sql);
+        return $stmt->execute([$id]);
+    }
+
 }

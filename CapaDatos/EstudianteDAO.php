@@ -9,16 +9,18 @@ class EstudianteDAO {
         $this->conexion = Conexion::getConexion();
     }
 
-    public function crear(Estudiante $estudiante) {
-        $sql = "INSERT INTO Estudiante (usuario_id, codigo_estudiante, carrera, semestre) VALUES (?, ?, ?, ?)";
-        $stmt = $this->conexion->prepare($sql);
-        return $stmt->execute([
-            $estudiante->getUsuarioId(),
-            $estudiante->getCodigoEstudiante(),
-            $estudiante->getCarrera(),
-            $estudiante->getSemestre()
-        ]);
-    }
+ public function crear(Estudiante $estudiante)
+{
+    $sql = "CALL sp_estudiante_crear(?, ?, ?, ?)";
+    $stmt = $this->conexion->prepare($sql);
+
+    return $stmt->execute([
+        $estudiante->getUsuarioId(),
+        $estudiante->getCodigoEstudiante(),
+        $estudiante->getCarrera(),
+        $estudiante->getSemestre()
+    ]);
+}
 
     public function listar() {
         $sql = "SELECT * FROM `Estudiante` inner join usuario on estudiante.usuario_id = usuario.id ";
