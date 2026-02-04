@@ -7,11 +7,12 @@
  */
 class Conexion {
     // Configuración de la base de datos
-    private static $host = 'localhost';       // Servidor de base de datos
-    private static $dbname = 'db_gestion_academica';   // Nombre de la base de datos
-    private static $username = 'root';        // Usuario de MySQL
-    private static $password = '';            // Contraseña de MySQL (vacía en XAMPP)
-    
+    private static $host = 'localhost'; // nombre del servicio MySQL en docker-compose
+    private static $username = 'root';
+    // private static $password = 'user123';
+    private static $password = '';
+    private static $dbname = 'db_gestion_academica';        // Contraseña de MySQL (vacía en XAMPP)
+        
     // Variable estática que almacena la única instancia (Singleton)
     private static $conexion = null;
 

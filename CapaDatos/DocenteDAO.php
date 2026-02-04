@@ -16,23 +16,17 @@ class DocenteDAO {
             $d->getUsuarioId(),
             $d->getCodigoDocente(),
             $d->getDepartamento()
-        ]);
-    }
-
-    public function listar() {
-        $sql = "SELECT * FROM Docente";
-        $stmt = $this->conexion->query($sql);
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
-    }
-
-    public function obtenerPorId($id) {
-        $sql = "SELECT * FROM Docente WHERE id=?";
-        $stmt = $this->conexion->prepare($sql);
-        $stmt->execute([$id]);
-        return $stmt->fetch(PDO::FETCH_ASSOC);
-    }
-
-    public function actualizar(Docente $d) {
+            ]);
+            }
+            
+   public function listar() {
+    $sql = "CALL sp_docentes_completo()";
+    $stmt = $this->conexion->prepare($sql);
+    $stmt->execute();
+    
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+ public function actualizar(Docente $d) {
         $sql = "UPDATE Docente SET usuario_id=?, codigo_docente=?, departamento=? WHERE id=?";
         $stmt = $this->conexion->prepare($sql);
         return $stmt->execute([
@@ -42,6 +36,15 @@ class DocenteDAO {
             $d->getId()
         ]);
     }
+
+    public function obtenerPorId($id) {
+        $sql = "SELECT * FROM Docente WHERE id=?";
+        $stmt = $this->conexion->prepare($sql);
+        $stmt->execute([$id]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+   
 
     public function eliminar($id) {
         $sql = "DELETE FROM Docente WHERE id=?";

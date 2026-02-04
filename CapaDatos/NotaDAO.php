@@ -30,7 +30,27 @@ class NotaDAO{
     }
     
      public function listar() {
-        $sql = "SELECT * FROM Nota";
+        $sql = "SELECT 
+    n.id AS nota_id,
+    u.nombre AS nombre_estudiante,
+    e.codigo_estudiante,
+    a.nombre AS asignatura,
+    CONCAT(u2.nombre, ' (', d.codigo_docente, ')') AS docente,
+    p.nombre AS periodo,
+    n.nota,
+    n.observacion,
+    m.fecha_matricula
+FROM nota n
+INNER JOIN matricula m ON n.matricula_id = m.id
+INNER JOIN estudiante e ON m.estudiante_id = e.id
+INNER JOIN usuario u ON e.usuario_id = u.id
+INNER JOIN curso c ON m.curso_id = c.id
+INNER JOIN asignatura a ON c.asignatura_id = a.id
+INNER JOIN docente d ON c.docente_id = d.id
+INNER JOIN usuario u2 ON d.usuario_id = u2.id
+INNER JOIN periodo_academico p ON c.periodo_id = p.id
+ORDER BY n.id;
+";
         $stmt = $this->conexion->query($sql);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }

@@ -1,5 +1,6 @@
 <?php
-class Usuario {
+class Usuario implements JsonSerializable {
+
     private $id;
     private $nombre;
     private $email;
@@ -33,4 +34,14 @@ class Usuario {
 
     public function getActivo() { return $this->activo; }
     public function setActivo($a) { $this->activo = $a; }
+
+    public function jsonSerialize(): mixed {
+        return [
+            "id" => $this->id,
+            "nombre" => $this->nombre,
+            "email" => $this->email,
+            "rol_id" => $this->rol_id,
+            "activo" => $this->activo
+        ];
+    }
 }

@@ -1,8 +1,9 @@
 <?php
 require_once __DIR__.'/Conexion.php';
 require_once __DIR__.'/../CapaEntidades/Asignatura.php';
+require_once __DIR__.'/interfaces/IAsignaturaDAO.php';
 
-class AsignaturaDAO {
+class AsignaturaDAO implements IAsignaturaDAO{
     private $conexion;
 
     public function __construct() { $this->conexion = Conexion::getConexion(); }

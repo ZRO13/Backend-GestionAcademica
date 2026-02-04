@@ -9,7 +9,7 @@ class ClienteNegocio {
     private $clienteDAO;
 
     public function __construct() {
-        $this->clienteDAO = new ClienteDAO();
+        // $this->clienteDAO = new ClienteDAO();
     }
 
     /**

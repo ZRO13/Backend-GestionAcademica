@@ -1,9 +1,10 @@
 <?php
 require_once __DIR__.'/../CapaDatos/AsignaturaDAO.php';
+require_once __DIR__.'/../CapaDatos/interfaces/IAsignaturaDAO.php';
 require_once __DIR__.'/../CapaEntidades/Asignatura.php';
 
 class AsignaturaNegocio {
-    private $dao;
+    private IAsignaturaDAO $dao;
 
     public function __construct(){ $this->dao = new AsignaturaDAO(); }
 
@@ -14,6 +15,8 @@ class AsignaturaNegocio {
     }
 
     public function listar(){ return $this->dao->listar(); }
+//  AQUI DEBO DE HACER LA TRANSFORMACION DE ENTIDAD A DTO PARA NO EXPONER DETALLES DE MAS
+
 
     public function obtenerPorId($id){ return $this->dao->obtenerPorId($id); }
 
