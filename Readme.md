@@ -162,8 +162,4 @@ Proyecto académico desarrollado por **Julio Coloma**
 * Manejo de excepciones personalizadas
 * CRUD completo y consumo vía API
 
----
 
-Si quieres, Julio, puedo hacer otra versión **con screenshots, diagramas de flujo y ejemplos de API** lista para entregar como **documentación final** para tu proyecto, exactamente como el README del CRM que me enviaste.
-
-¿Quieres que haga eso también?
